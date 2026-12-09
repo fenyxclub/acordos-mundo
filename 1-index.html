@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1419">
+<title>Acordos com etapas e prova</title>
+<style>
+:root{--bg:#161D24;--deep:#0F1419;--card:#212C36;--wash:#2A3742;--line:#35434F;--ink:#E8ECEE;--soft:#A7B2BA;--t:#19B5A5;--on:#0B2E2A;--warn:#F2B84B;--bad:#F07A6E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--deep);padding:max(16px,env(safe-area-inset-top)) 18px 18px;border-radius:0 0 24px 24px}
+h1{margin:0;font-size:25px;font-weight:650}
+.sub{color:var(--soft);font-size:14px;margin-top:2px}
+.demo{background:var(--wash);border:1px dashed var(--warn);color:var(--warn);font-size:13px;border-radius:10px;padding:6px 10px;margin-top:10px}
+main{padding:16px 16px 90px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--t);border-radius:16px;padding:16px;margin-bottom:14px}
+.card.al{border-top-color:var(--warn)}
+h2{margin:0 0 10px;font-size:18px;font-weight:600}
+h3{margin:14px 0 6px;font-size:15px;font-weight:600;color:var(--soft)}
+label{display:block;font-size:13px;color:var(--soft);margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,textarea:focus{outline:2px solid var(--t)}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:11px 14px;border:1px solid var(--soft);background:transparent;color:var(--ink);min-height:44px}
+button.p{background:var(--t);border-color:var(--t);color:var(--on);font-weight:650}
+button.g{border-color:var(--line);color:var(--soft)}
+button.sm{min-height:36px;padding:7px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tit{font-weight:650;font-size:17px}
+.why{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.note{font-size:13px;color:var(--soft)}
+.bad{color:var(--bad)}.good{color:var(--t)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--deep);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px max(10px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+nav button{border:0;min-height:48px;color:var(--soft);background:none;border-radius:14px;font-size:14px;padding:8px 2px}
+nav button[aria-current=page]{background:var(--t);color:var(--on);font-weight:650}
+.hide{display:none}
+.tag{display:inline-block;font-size:12px;border-radius:99px;padding:2px 9px;background:var(--wash);color:var(--t);margin-right:6px}
+.tag.w{color:var(--warn)}
+.tag.b{color:var(--bad)}
+.stage{border-top:1px solid var(--line);padding:10px 0}
+.stage .m{color:var(--soft);font-size:14px}
+.proof{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:8px}
+.bar{height:10px;border-radius:99px;background:var(--wash);overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--t)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--t);color:var(--on);padding:10px 16px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+#toast.on{opacity:1}
+.legal{background:var(--wash);border:1px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--bad);margin-bottom:14px}
+</style>
+</head>
+<body>
+<header><h1>Acordos com etapas e prova</h1><div class="sub">Confeitaria Doce Maré · Salvador</div><div class="demo">DEMO com dados fictícios. Não é contrato nem documento legal. Salva só neste aparelho.</div></header>
+<main>
+
+<section id="t-novo">
+<div class="card"><h2>Novo acordo</h2>
+<label>Cliente</label><input id="a-cli" placeholder="Ex.: Família Andrade">
+<label>WhatsApp do cliente</label><input id="a-zap" inputmode="tel" placeholder="Ex.: 5571988887777">
+<label>O que foi combinado</label><textarea id="a-desc" placeholder="Ex.: 100 bolos de pote para a festa de sábado, sabores chocolate e maracujá"></textarea>
+<div class="grid">
+<div><label>Valor total (R$)</label><input id="a-val" type="number" min="0" step="0.01" placeholder="450"></div>
+<div><label>Entrega final</label><input id="a-prazo" type="date"></div>
+</div>
+<h3>Etapas do acordo</h3>
+<div id="etapas"></div>
+<button class="g sm" id="b-add-etapa" type="button">Adicionar etapa</button>
+<div class="note" id="soma" style="margin-top:8px"></div>
+<div class="row" style="margin-top:10px"><button class="p" id="b-criar">Criar acordo</button></div>
+</div>
+</section>
+
+<section id="t-lista" class="hide">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Acordos</h2><button class="g sm" id="b-ex">Voltar aos exemplos</button></div>
+<div id="lista"></div>
+</section>
+
+<section id="t-provas" class="hide">
+<h2>Livro de provas</h2>
+<div class="note" style="margin-bottom:10px">Cada entrega registrada entra aqui com data e hora, na ordem.</div>
+<div id="provas"></div>
+</section>
+
+<section id="t-como" class="hide">
+<div class="card"><h2>Como funciona</h2>
+<p class="why">Para encomendas grandes e serviços combinados pelo WhatsApp, o acordo é dividido em etapas (ex.: sinal, entrega parcial, entrega final). Quando uma etapa é cumprida, você registra a prova: data, hora e o que aconteceu.</p>
+<p class="why">Se algo atrasar, o módulo marca em vermelho e monta uma mensagem de cobrança educada para mandar no WhatsApp. Quando tudo termina, ele gera um resumo final com as datas de cada entrega.</p>
+<p class="why">A ideia é você nunca ficar sem ter o que mostrar quando um cliente diz que não recebeu, ou quando precisa cobrar uma etapa em atraso.</p>
+</div>
+<div class="legal"><b>Importante:</b> isto não é um contrato legal nem parecer de advogado. É um registro pessoal do que foi combinado e entregue. Para contratos de verdade, procure um profissional.</div>
+</section>
+
+</main>
+<nav>
+<button data-t="t-novo" aria-current="page">Novo</button>
+<button data-t="t-lista">Acordos</button>
+<button data-t="t-provas">Provas</button>
+<button data-t="t-como">Como funciona</button>
+</nav>
+<div id="toast"></div>
+<script>
+const KEY="mundo_acordos_v1";
+const fmt=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dstr=s=>s?new Date(s+"T12:00:00").toLocaleDateString("pt-BR"):"—";
+const nowstr=()=>new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+
+const EXEMPLOS=[
+ {id:1,cli:"Família Andrade",zap:"5571988887777",desc:"Torta de casamento 2 andares + 50 docinhos, festa dia 20/12.",total:520,prazo:"2026-12-20",etapas:[
+  {nome:"Sinal de 30%",valor:156,prazo:"2026-12-10",feita:"07/12/2026, 19:12",prova:"Pix do sinal recebido e confirmado no WhatsApp."},
+  {nome:"Prova do sabor aprovada",valor:0,prazo:"2026-12-15",feita:null,prova:null},
+  {nome:"Entrega final",valor:364,prazo:"2026-12-20",feita:null,prova:null}]},
+ {id:2,cli:"Padaria Pão Quente (encomenda semanal)",zap:"5571977776666",desc:"40 bolos de pote por semana, entrega toda sexta.",total:480,prazo:"2026-12-12",etapas:[
+  {nome:"Semana 1 entregue",valor:120,prazo:"2026-12-05",feita:"05/12/2026, 08:40",prova:"Cliente confirmou recebimento no balcão."},
+  {nome:"Semana 2 entregue",valor:120,prazo:"2026-12-12",feita:null,prova:null}]}
+];
+
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||null}catch(e){db=null}
+if(!db||!db.acordos){db={acordos:JSON.parse(JSON.stringify(EXEMPLOS)),prox:3};save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+
+/* abas */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
+ document.getElementById(b.dataset.t).classList.remove("hide");
+ document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));
+ b.setAttribute("aria-current","page");
+ if(b.dataset.t==="t-lista")renderLista();
+ if(b.dataset.t==="t-provas")renderProvas();
+});
+
+/* formulario de etapas */
+const etapasEl=document.getElementById("etapas");
+function addEtapa(nome="",valor="",prazo=""){
+ const d=document.createElement("div");d.className="stage row";
+ d.innerHTML='<input placeholder="Nome da etapa" style="flex:2;min-width:120px" value="'+nome.replace(/"/g,"&quot;")+'">'
+ +'<input type="number" min="0" step="0.01" placeholder="R$" style="flex:1;min-width:80px" value="'+valor+'">'
+ +'<input type="date" style="flex:1;min-width:120px" value="'+prazo+'">'
+ +'<button class="g sm" type="button" title="Remover etapa">✕</button>';
+ d.querySelector("button").onclick=()=>{d.remove();soma()};
+ d.querySelectorAll("input").forEach(i=>i.oninput=soma);
+ etapasEl.appendChild(d);soma();
+}
+function soma(){
+ let s=0;etapasEl.querySelectorAll(".stage").forEach(d=>{s+=Number(d.querySelectorAll("input")[1].value||0)});
+ document.getElementById("soma").textContent=s>0?("Soma das etapas: "+fmt(s)):"";
+}
+document.getElementById("b-add-etapa").onclick=()=>addEtapa();
+addEtapa("Sinal", "", "");addEtapa("Entrega final", "", "");
+
+/* criar acordo */
+document.getElementById("b-criar").onclick=()=>{
+ const cli=document.getElementById("a-cli").value.trim();
+ const desc=document.getElementById("a-desc").value.trim();
+ const total=Number(document.getElementById("a-val").value||0);
+ if(!cli||!desc||total<=0){toast("Preencha cliente, combinado e valor");return}
+ const etapas=[];
+ etapasEl.querySelectorAll(".stage").forEach(d=>{
+  const i=d.querySelectorAll("input");
+  if(i[0].value.trim())etapas.push({nome:i[0].value.trim(),valor:Number(i[1].value||0),prazo:i[2].value,feita:null,prova:null});
+ });
+ if(!etapas.length){toast("Adicione ao menos uma etapa");return}
+ db.acordos.unshift({id:db.prox++,cli,zap:document.getElementById("a-zap").value.trim(),desc,total,prazo:document.getElementById("a-prazo").value,etapas});
+ save();
+ ["a-cli","a-desc","a-val","a-prazo"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("a-zap").value="";etapasEl.innerHTML="";addEtapa("Sinal","","");addEtapa("Entrega final","","");
+ toast("Acordo criado");
+ document.querySelector('nav button[data-t="t-lista"]').click();
+};
+
+function atrasada(e){return !e.feita&&e.prazo&&(e.prazo<new Date().toISOString().slice(0,10))}
+function statusAcordo(a){
+ const feitas=a.etapas.filter(e=>e.feita).length;
+ if(feitas===a.etapas.length)return["Concluído","tag"];
+ if(a.etapas.some(atrasada))return["Tem etapa atrasada","tag b"];
+ return["Em andamento","tag w"];
+}
+
+/* lista de acordos */
+function renderLista(){
+ const el=document.getElementById("lista");el.innerHTML="";
+ if(!db.acordos.length){el.innerHTML='<div class="card"><div class="note">Nenhum acordo ainda. Crie o primeiro na aba Novo.</div></div>';return}
+ db.acordos.forEach(a=>{
+  const [st,cls]=statusAcordo(a);
+  const feitas=a.etapas.filter(e=>e.feita).length;
+  const card=document.createElement("div");card.className="card";
+  let h='<div class="row" style="justify-content:space-between"><div class="tit">'+esc(a.cli)+'</div><span class="'+cls+'">'+st+'</span></div>'
+   +'<div class="why">'+esc(a.desc)+'</div>'
+   +'<div class="note">'+fmt(a.total)+' · entrega final '+dstr(a.prazo)+'</div>'
+   +'<div class="bar"><i style="width:'+(100*feitas/a.etapas.length)+'%"></i></div>'
+   +'<div class="note" style="margin-bottom:6px">'+feitas+' de '+a.etapas.length+' etapas cumpridas</div>';
+  a.etapas.forEach((e,ix)=>{
+   h+='<div class="stage"><div class="row" style="justify-content:space-between">'
+    +'<div><b>'+esc(e.nome)+'</b><div class="m">'+fmt(e.valor)+' · prazo '+dstr(e.prazo)+'</div></div>';
+   if(e.feita)h+='<span class="tag">Feita '+e.feita+'</span>';
+   else if(atrasada(e))h+='<span class="tag b">Atrasada</span>';
+   else h+='<span class="tag w">Pendente</span>';
+   h+='</div>';
+   if(e.feita&&e.prova)h+='<div class="proof">Prova: '+esc(e.prova)+'</div>';
+   if(!e.feita){
+    h+='<div class="row" style="margin-top:8px">'
+     +'<button class="p sm" data-a="'+a.id+'" data-e="'+ix+'" data-act="entrega">Registrar entrega</button>';
+    if(a.zap)h+='<button class="g sm" data-a="'+a.id+'" data-e="'+ix+'" data-act="cobrar">Cobrar no WhatsApp</button>';
+    h+='</div>'
+     +'<div class="hide" id="pf-'+a.id+'-'+ix+'" style="margin-top:8px">'
+     +'<textarea placeholder="Prova (ex.: cliente confirmou recebimento no WhatsApp, foto enviada)"></textarea>'
+     +'<button class="p sm" style="margin-top:6px" data-a="'+a.id+'" data-e="'+ix+'" data-act="salvar">Salvar prova e concluir etapa</button></div>';
+   }
+   h+='</div>';
+  });
+  h+='<div class="row" style="margin-top:10px">';
+  if(feitas===a.etapas.length&&a.zap)h+='<button class="p sm" data-a="'+a.id+'" data-act="resumo">Enviar resumo final</button>';
+  h+='<button class="g sm" data-a="'+a.id+'" data-act="remover">Remover acordo</button></div>';
+  card.innerHTML=h;el.appendChild(card);
+ });
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+document.getElementById("lista").addEventListener("click",ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ const a=db.acordos.find(x=>x.id==b.dataset.a);
+ if(b.dataset.act==="remover"){db.acordos=db.acordos.filter(x=>x.id!=b.dataset.a);save();renderLista();toast("Acordo removido");return}
+ if(!a)return;
+ const ix=Number(b.dataset.e);
+ if(b.dataset.act==="entrega"){document.getElementById("pf-"+a.id+"-"+ix).classList.toggle("hide");return}
+ if(b.dataset.act==="salvar"){
+  const nota=document.getElementById("pf-"+a.id+"-"+ix).querySelector("textarea").value.trim();
+  const e=a.etapas[ix];e.feita=nowstr();e.prova=nota||"Entrega registrada.";
+  save();renderLista();toast("Etapa concluída e prova salva");return;
+ }
+ if(b.dataset.act==="cobrar"){
+  const e=a.etapas[ix];
+  const msg="Olá, "+a.cli+"! Passando para lembrar da etapa \""+e.nome+"\" ("+fmt(e.valor)+", prazo "+dstr(e.prazo)+") do nosso combinado: "+a.desc+" Qualquer coisa é só me chamar. Obrigada!";
+  window.open("https://wa.me/"+a.zap.replace(/\D/g,"")+"?text="+encodeURIComponent(msg),"_blank");
+  return;
+ }
+ if(b.dataset.act==="resumo"){
+  let linhas=a.etapas.map(e=>"- "+e.nome+": entregue em "+e.feita).join("\n");
+  const msg="Resumo do nosso acordo ("+a.desc+"): tudo entregue!\n"+linhas+"\nTotal: "+fmt(a.total)+". Obrigada pela confiança!";
+  window.open("https://wa.me/"+a.zap.replace(/\D/g,"")+"?text="+encodeURIComponent(msg),"_blank");
+ }
+});
+
+document.getElementById("b-ex").onclick=()=>{db={acordos:JSON.parse(JSON.stringify(EXEMPLOS)),prox:3};save();renderLista();toast("Exemplos restaurados")};
+
+/* livro de provas */
+function renderProvas(){
+ const el=document.getElementById("provas");el.innerHTML="";
+ let itens=[];
+ db.acordos.forEach(a=>a.etapas.forEach(e=>{if(e.feita)itens.push({cli:a.cli,nome:e.nome,valor:e.valor,feita:e.feita,prova:e.prova})}));
+ if(!itens.length){el.innerHTML='<div class="card"><div class="note">Nenhuma prova registrada ainda.</div></div>';return}
+ itens.forEach(p=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML='<div class="tit">'+esc(p.nome)+'</div><div class="why">'+esc(p.cli)+' · '+fmt(p.valor)+'</div>'
+   +'<div class="note">Registrada em '+p.feita+'</div>'
+   +'<div class="proof">'+esc(p.prova)+'</div>';
+  el.appendChild(d);
+ });
+}
+renderLista();
+</script>
+</body>
+</html>
